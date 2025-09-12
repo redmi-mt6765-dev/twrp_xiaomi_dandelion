@@ -6,23 +6,19 @@
 #
 
 # Inherit from those products. Most specific first.
-$(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/core_minimal.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/base.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/gsi_keys.mk)
 
-# Inherit some common Twrp stuff.
+# Inherit some common TWRP stuff.
 $(call inherit-product, vendor/twrp/config/common.mk)
 
-# Inherit from dandelion device
+# Inherit from dandelion device.
 $(call inherit-product, device/xiaomi/dandelion/device.mk)
 
+# Device identifier. This must come after all inclusions.
 PRODUCT_DEVICE := dandelion
 PRODUCT_NAME := twrp_dandelion
 PRODUCT_BRAND := Redmi
-PRODUCT_MODEL := M2006C3LC
+PRODUCT_MODEL := Redmi 9A
 PRODUCT_MANUFACTURER := xiaomi
-
-PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
-
-PRODUCT_BUILD_PROP_OVERRIDES += \
-    PRIVATE_BUILD_DESC="dandelion-user 11 RP1A.200720.011 V12.5.21.0.RCDCNXM release-keys"
-
-BUILD_FINGERPRINT := Redmi/dandelion/dandelion:11/RP1A.200720.011/V12.5.21.0.RCDCNXM:user/release-keys
